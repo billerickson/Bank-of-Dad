@@ -1,6 +1,6 @@
 export function formatMoney(cents: number, options: { signed?: boolean; type?: "save" | "spend" | "interest" } = {}): string {
   const sign = options.signed ? (options.type === "spend" ? "-" : "+") : "";
-  const dollars = Math.abs(cents) / 100;
+  const dollars = (options.signed ? Math.abs(cents) : cents) / 100;
   return `${sign}${new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD"
